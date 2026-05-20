@@ -1,5 +1,6 @@
 import {cart, addToCart} from "../data/cart.js";
 import {products} from "../data/products.js";
+import { formatCurrrency } from "./utils/money.js";
 
 let productsHTML = "";
 
@@ -24,7 +25,7 @@ let productsHTML = "";
             </div>
 
             <div class="product-price">
-              $${(product.priceCents / 100).toFixed(2)}
+              $${formatCurrrency(product.priceCents)}
             </div>
 
             <div class="product-quantity-container">
