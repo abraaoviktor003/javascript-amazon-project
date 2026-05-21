@@ -12,8 +12,8 @@ export function renderPaymentSummary() {
     const product = getProduct(cartItem.productId);
     productPriceCents += product.priceCents * cartItem.quantity;
 
-    const deliveryOption = getDeliveryOption(cartItem.getDeliveryOptionId);
-    deliveryOption.priceCents += deliveryOption.priceCents;
+    const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
+    shippingPriceCents += deliveryOption.priceCents;
   });
   
   const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
@@ -28,7 +28,7 @@ export function renderPaymentSummary() {
     <div class="payment-summary-row">
       <div>Items (3):</div>
       <div class="payment-summary-money">
-        $${formatCurrency(productPriceCents)}}
+        $${formatCurrency(productPriceCents)}
       </div>
     </div>
 
