@@ -1,6 +1,6 @@
 import {cart, addToCart} from "../data/cart.js";
 import {products} from "../data/products.js";
-import { formatCurrrency } from "./utils/money.js";
+import { formatCurrency } from "./utils/money.js";
 
 let productsHTML = "";
 
@@ -25,7 +25,7 @@ let productsHTML = "";
             </div>
 
             <div class="product-price">
-              $${formatCurrrency(product.priceCents)}
+              $${formatCurrency(product.priceCents)}
             </div>
 
             <div class="product-quantity-container">
@@ -70,11 +70,10 @@ let productsHTML = "";
     document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
   }
 
-  document.querySelectorAll(".js-add-to-cart")
-    .forEach((button) => {
-      button.addEventListener("click", () => {
-        const productId= button.dataset.productId;
-        addToCart(productId);
-        updateCartQuantity();
-      });
+  document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+    button.addEventListener("click", () => {
+      const productId = button.dataset.productId;
+      addToCart(productId);
+      updateCartQuantity();
     });
+  });
